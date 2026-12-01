@@ -1,0 +1,64 @@
+﻿@model Student_feedback_management_system_EX_7.Models.Feedback
+
+@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_StudentInfo")
+
+<h2>Give Feedback</h2>
+
+@using (Html.BeginForm("Create", "Feedback", FormMethod.Post))
+{
+
+
+    <div class="form-group">
+        <label for="Enrollment">Enrollment</label>
+        <input type="text"
+               id="Enrollment"
+               name="Enrollment"
+               class="form-control" />
+    </div>
+
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Name)
+        <br />
+        @Html.TextBoxFor(m => m.Name)
+    </div>
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Subject)
+        <br />
+        @Html.TextBoxFor(m => m.Subject)
+    </div>
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Rate)
+        <br />
+        @Html.TextBoxFor(m => m.Rate)
+    </div>
+
+    <br />
+
+    <div>
+        @Html.LabelFor(m => m.Comments)
+        <br />
+        @Html.TextAreaFor(m => m.Comments, 5, 40, null)
+    </div>
+
+    <br />
+
+    <input type="submit" value="Submit Feedback" />
+}
+
+<br />
+
+@Html.ActionLink("Back to Home", "Index", "Feedback")
